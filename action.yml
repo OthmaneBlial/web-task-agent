@@ -1,0 +1,39 @@
+name: Check cited reports
+description: Open the links a Markdown report cites and show whether each page contains the quotes, numbers, dates and names credited to it.
+author: Othmane BLIAL
+branding:
+  icon: check-square
+  color: yellow
+inputs:
+  report:
+    description: Path of the Markdown report to check
+    required: true
+  fail-on:
+    description: Fail the job on "not-found", or on "partial" (which includes not-found). Unreadable pages never fail it. Leave empty to only report.
+    required: false
+    default: ""
+outputs:
+  html:
+    description: Path of the side-by-side HTML page
+    value: ${{ steps.check.outputs.html }}
+  json:
+    description: Path of the full result as JSON
+    value: ${{ steps.check.outputs.json }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - name: Build the checker
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --no-audit --no-fund
+    - name: Check the report
+      id: check
+      shell: bash
+      env:
+        REPORT: ${{ inputs.report }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: bash "$ACTION_PATH/scripts/check-action.sh"

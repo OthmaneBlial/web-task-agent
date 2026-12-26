@@ -6,6 +6,9 @@ This file is intentionally lightweight.
 
 - Added `web-task-agent check <report>`: opens every link a Markdown report cites and shows whether the page contains the quotes, numbers, dates and names credited to it. Verdicts are FOUND, PARTIAL, NOT FOUND and UNREADABLE. It needs no API key and uses no AI model.
 - Added `--html`, `--json`, `--markdown`, `--receipt`, `--fail-on`, `--page` and `--browser` to `check`, a labelled evaluation (`npm run evaluate:check`) and its [published results](evaluation/check/RESULTS.md).
+- Added a browser playground, a full sample result, a `check-report` skill for Claude Code and Codex, and an `action.yml` that writes problems to the job summary.
+- Gave every public page one visual identity and rewrote the README and homepage around checking reports.
+- Added a `prepare` script so `npx github:OthmaneBlial/web-task-agent` works without an npm release.
 - Updated `ws` and `zod` to versions without known advisories.
 - Repositioned the public entry point around offline Decision Receipt verification, aligned the no-clone `v0.5.1` first run, and replaced workflow-volume hero metrics with integrity, evidence, contradiction, and diff proof.
 - Extracted the dependency-free Decision Receipt core, v1 JSON Schema, migration, compatibility matrix, examples, and conformance runners from the CLI monolith.

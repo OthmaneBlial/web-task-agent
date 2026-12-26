@@ -37,3 +37,7 @@ Before making the repository public or cutting a release, run `npm run audit:sec
 ## Contact
 
 For a vulnerability, follow [SECURITY.md](SECURITY.md). For product support, see [SUPPORT.md](SUPPORT.md).
+
+## Checking a report
+
+`web-task-agent check` reads the report on your computer and requests each page it links to, plus that site's robots.txt. The cited sites can see your IP address and the page requested. Nothing else is sent, and no AI service is used. Do not check a report whose links are themselves private.

@@ -15,6 +15,7 @@ import { checkReport, parseSavedPages, type CheckResult } from "../check/run";
 import { checkToReceiptInput } from "../check/to-receipt";
 import { importExternalDecisionResult, verifyReceiptDirectory } from "../lib/receipt";
 import { SourceAcquisitionPolicy } from "../lib/source-acquisition-policy";
+import { checkPasted } from "../check/playground";
 
 const publicAddress = async () => [{ address: "93.184.216.34", family: 4 }];
 const noRobots = async () => ({ ok: false, status: 404, body: null, text: async () => "" });
@@ -210,4 +211,14 @@ test("check command: saved pages, exit codes, clean JSON and no silent overwrite
   fs.writeFileSync(report, "Visitors rose 12% ([s](http://127.0.0.1/a)).");
   assert.equal(run("--fail-on", "partial").status, 0, "an unreadable page is not a failure");
   fs.rmSync(root, { recursive: true });
+});
+
+test("the playground escapes pasted markup and finds an altered number", () => {
+  const { html, claims } = checkPasted(
+    "The <img src=x onerror=alert(1)> probe weighs 512 kilograms in total.",
+    "The <script>alert(1)</script> probe weighs 498 kilograms in total."
+  );
+  assert.equal(claims.length, 1);
+  assert.notEqual(claims[0].verdict, "FOUND");
+  assert.doesNotMatch(html, /<img|<script/i);
 });

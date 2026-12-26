@@ -71,28 +71,17 @@ function sourceHtml(source: CheckedSource): string {
   return `<div class="source"><p class="from">${link} <span>${escapeHtml(host)}${source.via && source.via !== "fetch" ? `, ${source.via}` : ""}</span></p>${body}${notes}</div>`;
 }
 
-export const REPORT_CSS = `
-:root{--paper:#fff;--desk:#e9edf1;--ink:#12161c;--soft:#56606d;--rule:#cfd6de;--pen:#ffe63b;--red:#c8102e;--amber:#8a5a00;--teal:#0b6477;--green:#14663a;--link:#1746c7}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
-a{color:var(--link);text-underline-offset:.15em}
-main,header,footer{max-width:1180px;margin:0 auto;padding:0 28px}
-header{padding-top:40px}
-.brand{margin:0 0 28px;font-weight:600;font-size:15px}
-.brand mark,mark.hit{background:linear-gradient(transparent 8%,var(--pen) 8%,var(--pen) 92%,transparent 92%);color:inherit;padding:0 .12em;margin:0 -.12em}
-h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
-.sum{margin:14px 0 26px;color:var(--soft);max-width:68ch}
-.bar{display:flex;gap:3px;height:14px;margin:0 0 14px}
-.bar span{flex:var(--n) 1 0;min-width:6px;background:var(--c)}
+export function renderRows(claims: readonly CheckedClaim[]): string {
+  return problemsFirst(claims).map((claim) => `<article class="${SLUG[claim.verdict]}" id="c-${escapeHtml(claim.id)}">
+<h2 class="tag">${LABEL[claim.verdict]}<small>line ${claim.line}</small></h2>
+<p class="says">${claimHtml(claim)}</p>
+<div class="page">${claim.sources.map(sourceHtml).join("")}</div>
+</article>`).join("\n");
+}
+
+/** The claim-beside-passage rows. The playground page loads the same rules. */
+export const ROWS_CSS = `
 .missing{--c:var(--red)}.partial{--c:#e59a00}.unread{--c:#6d8b99}.found{--c:#2f8f5b}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-.pick label{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;cursor:pointer;font-size:15px}
-.pick label::before{content:"";width:10px;height:10px;background:var(--c,var(--ink))}
-input[name=show]{position:absolute;opacity:0;width:1px;height:1px}
-#all:checked~header [for=all],#f-missing:checked~header [for=f-missing],#f-partial:checked~header [for=f-partial],#f-unread:checked~header [for=f-unread],#f-found:checked~header [for=f-found]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
-#all:focus-visible~header [for=all],#f-missing:focus-visible~header [for=f-missing],#f-partial:focus-visible~header [for=f-partial],#f-unread:focus-visible~header [for=f-unread],#f-found:focus-visible~header [for=f-found]{outline:3px solid var(--link);outline-offset:2px}
-#f-missing:checked~main article:not(.missing),#f-partial:checked~main article:not(.partial),#f-unread:checked~main article:not(.unread),#f-found:checked~main article:not(.found){display:none}
 .heads,article{display:grid;grid-template-columns:112px minmax(0,1fr) minmax(0,1fr)}
 .heads{color:var(--soft);font-size:14px;padding:0 0 8px}
 .heads b{font-weight:600;padding:0 24px}
@@ -113,11 +102,36 @@ mark{background:none;color:inherit}
 mark.gone{color:var(--red);text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:.22em}
 mark.loose{text-decoration:underline dotted #b87a00 2px;text-underline-offset:.22em}
 mark.near{text-decoration:underline solid var(--red) 2px;text-underline-offset:.2em}
+mark.hit{background:linear-gradient(transparent 8%,var(--pen) 8%,var(--pen) 92%,transparent 92%);color:inherit;padding:0 .12em;margin:0 -.12em}
+@media(max-width:760px){.heads{display:none}article{grid-template-columns:minmax(0,1fr)}.tag{padding:14px 16px 0;display:flex;gap:10px;align-items:baseline}.tag small{margin:0}.says{border-left:6px solid var(--c);padding:8px 16px 16px}.page{border-left:6px solid var(--c);border-top:1px dashed var(--rule);padding:14px 16px 18px}}
+`;
+
+export const REPORT_CSS = `
+:root{--paper:#fff;--desk:#e9edf1;--ink:#12161c;--soft:#56606d;--rule:#cfd6de;--pen:#ffe63b;--red:#c8102e;--amber:#8a5a00;--teal:#0b6477;--green:#14663a;--link:#1746c7}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:.15em}
+main,header,footer{max-width:1180px;margin:0 auto;padding:0 28px}
+header{padding-top:40px}
+.brand{margin:0 0 28px;font-weight:600;font-size:15px}
+.brand mark{background:linear-gradient(transparent 8%,var(--pen) 8%,var(--pen) 92%,transparent 92%);color:inherit;padding:0 .12em;margin:0 -.12em}
+h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
+.sum{margin:14px 0 26px;color:var(--soft);max-width:68ch}
+.bar{display:flex;gap:3px;height:14px;margin:0 0 14px}
+.bar span{flex:var(--n) 1 0;min-width:6px;background:var(--c)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.pick label{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;cursor:pointer;font-size:15px}
+.pick label::before{content:"";width:10px;height:10px;background:var(--c,var(--ink))}
+input[name=show]{position:absolute;opacity:0;width:1px;height:1px}
+#all:checked~header [for=all],#f-missing:checked~header [for=f-missing],#f-partial:checked~header [for=f-partial],#f-unread:checked~header [for=f-unread],#f-found:checked~header [for=f-found]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+#all:focus-visible~header [for=all],#f-missing:focus-visible~header [for=f-missing],#f-partial:focus-visible~header [for=f-partial],#f-unread:focus-visible~header [for=f-unread],#f-found:focus-visible~header [for=f-found]{outline:3px solid var(--link);outline-offset:2px}
+#f-missing:checked~main article:not(.missing),#f-partial:checked~main article:not(.partial),#f-unread:checked~main article:not(.unread),#f-found:checked~main article:not(.found){display:none}
 details{margin:26px 0 0;background:var(--paper);border-radius:4px;padding:16px 24px}
 summary{cursor:pointer;font-weight:600;min-height:28px}
 footer{padding-top:26px;padding-bottom:56px;color:var(--soft);font-size:15px}
 footer p{max-width:75ch}
-@media(max-width:760px){main,header,footer{padding-left:16px;padding-right:16px}header{padding-top:24px}.heads{display:none}article{grid-template-columns:minmax(0,1fr)}.tag{padding:14px 16px 0;display:flex;gap:10px;align-items:baseline}.tag small{margin:0}.says{border-left:6px solid var(--c);padding:8px 16px 16px}.page{border-left:6px solid var(--c);border-top:1px dashed var(--rule);padding:14px 16px 18px}}
+@media(max-width:760px){main,header,footer{padding-left:16px;padding-right:16px}header{padding-top:24px}}
 @media print{body{background:#fff}.pick{display:none}article{break-inside:avoid}mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 `;
 
@@ -135,7 +149,7 @@ export function renderHtml(result: CheckResult): string {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>${escapeHtml(title)}: report check</title>
-<style>${REPORT_CSS}</style>
+<style>${REPORT_CSS}${ROWS_CSS}</style>
 </head>
 <body>
 <input type="radio" name="show" id="all" checked aria-label="Show all">${present.map(([verdict]) => `<input type="radio" name="show" id="f-${SLUG[verdict]}" aria-label="Show ${LABEL[verdict].toLowerCase()}">`).join("")}
@@ -148,11 +162,7 @@ export function renderHtml(result: CheckResult): string {
 </header>
 <main>
 <div class="heads" aria-hidden="true"><b></b><b>The report says</b><b>The cited page says</b></div>
-${problemsFirst(result.claims).map((claim) => `<article class="${SLUG[claim.verdict]}" id="c-${escapeHtml(claim.id)}">
-<h2 class="tag">${LABEL[claim.verdict]}<small>line ${claim.line}</small></h2>
-<p class="says">${claimHtml(claim)}</p>
-<div class="page">${claim.sources.map(sourceHtml).join("")}</div>
-</article>`).join("\n")}
+${renderRows(result.claims)}
 ${result.uncited.length > 0 ? `<details><summary>${plural(result.uncited.length, "sentence")} with a number or quote but no link</summary><ul>${result.uncited.slice(0, 200).map((item) => `<li>${escapeHtml(item.text)} <small>(line ${item.line})</small></li>`).join("")}</ul></details>` : ""}
 </main>
 <footer>

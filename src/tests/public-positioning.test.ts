@@ -8,34 +8,44 @@ function read(relativePath: string): string {
   return fs.readFileSync(path.join(process.cwd(), relativePath), "utf8");
 }
 
-test("public positioning explains source-backed research in plain language", () => {
+test("public positioning leads with checking the links in a report", () => {
   const readme = read("README.md");
   const homepage = read("docs/index.html");
+  const command = "npx --yes github:OthmaneBlial/web-task-agent check report.md";
 
-  assert.match(readme, /Research with sources attached\./);
   assert.match(readme, /GitHub Actions are disabled for this repository/);
   assert.doesNotMatch(readme, /actions\/workflows\//);
-  assert.match(homepage, /Get a report you can check\./);
-  assert.match(homepage, /Ask a question\. Get a short report with links to its sources\./);
-  assert.match(homepage, /Read the sample report/);
-  assert.match(homepage, /How to run it/);
+  assert.ok(readme.includes(command));
+  assert.ok(homepage.includes(command));
+  assert.ok(readme.indexOf("result.gif") < readme.indexOf(command), "the result comes before the command");
+  assert.match(homepage, /Does the cited page <mark>really say that\?<\/mark>/);
+  assert.match(homepage, /href="check\.html"/);
+  assert.match(homepage, /href="sample-check\.html"/);
   assert.match(homepage, /href="receipt\.html"/);
   assert.match(homepage, /href="docs\.html#page=getting-started"/);
   assert.match(homepage, /href="verify\.html"/);
   assert.doesNotMatch(homepage, /Long-running research jobs|Management API|Execution Model/);
-  assert.doesNotMatch(homepage, /<strong>243<\/strong>/);
 });
 
-test("homepage leads with a no-setup sample and clearly states verifier limits", () => {
+test("homepage states its limits and every page shares one stylesheet", () => {
   const homepage = read("docs/index.html");
-  const styles = read("docs/styles.css");
 
-  assert.match(homepage, /Saved example\. No setup or live search needed\./);
+  assert.match(homepage, /The claim can still be wrong\./);
+  assert.match(homepage, /Never counted as a failure\./);
   assert.match(homepage, /The file check catches changes\. It cannot tell you whether a conclusion is correct\./);
   assert.match(homepage, /aria-label="How it works"/);
-  assert.match(homepage, /Follow each finding back to its sources\./);
-  assert.doesNotMatch(homepage, /PUBLIC FIRST RUN|curl -fsSLO|npm install -g/);
-  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(read("docs/identity.css"), /@media \(prefers-reduced-motion: reduce\)/);
+  for (const page of ["index", "check", "docs", "examples", "challenge", "verify", "study"]) {
+    const styles = [...read(`docs/${page}.html`).matchAll(/rel="stylesheet" href="([^"?]+)/g)].map((match) => match[1]);
+    assert.equal(styles.at(-1), "identity.css", page);
+  }
+});
+
+test("published numbers match the saved result", () => {
+  const { summary } = JSON.parse(read("examples/check/space-telescopes.result.json")) as { summary: Record<string, number> };
+  const homepage = read("docs/index.html");
+  assert.ok(homepage.includes(`${summary.found} matched their page, ${summary.partial} matched in part, ${summary.notFound} did not, and ${summary.unreadable} pages couldn’t be read.`));
+  assert.ok(read("README.md").includes(`${summary.found} found, ${summary.partial} partial, ${summary.notFound} not found, ${summary.unreadable} unreadable`));
 });
 
 test("launch materials identify v0.5.1 and record the delivered roadmap", () => {
@@ -54,7 +64,7 @@ test("public surfaces stay inside web-task-agent instead of retired auxiliary re
   const trackedFiles = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })
     .split("\0")
     .filter(Boolean)
-    .filter((relativePath) => fs.existsSync(path.join(process.cwd(), relativePath)));
+    .filter((relativePath) => fs.lstatSync(path.join(process.cwd(), relativePath), { throwIfNoEntry: false })?.isFile());
 
   const forbiddenRepositoryReference = /decision-receipt-(?:action|demo)/i;
   for (const relativePath of trackedFiles) {

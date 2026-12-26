@@ -1,0 +1,762 @@
+{
+  "format": "web-task-agent/check@1",
+  "report": {
+    "name": "space-telescopes.md",
+    "title": "What the great space telescopes cost, weigh and found"
+  },
+  "checkedAt": "2026-12-26T00:30:07.663Z",
+  "summary": {
+    "claims": 25,
+    "pages": 25,
+    "pagesRead": 22,
+    "found": 12,
+    "partial": 7,
+    "notFound": 3,
+    "unreadable": 3,
+    "uncited": 0
+  },
+  "claims": [
+    {
+      "id": "42eb1a2e3bb9",
+      "line": 5,
+      "text": "The Hubble Space Telescope was launched on April 24, 1990, and its main mirror is 2.4 meters across.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+          "title": "Hubble Space Telescope - Wikipedia",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "Design and fabrication of the NASA 2.4-meter space telescope.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "2.4",
+              "status": "found",
+              "match": "2.4"
+            },
+            {
+              "kind": "date",
+              "text": "April 24, 1990",
+              "status": "found",
+              "match": "April 24, 1990"
+            },
+            {
+              "kind": "name",
+              "text": "Hubble Space Telescope",
+              "status": "found",
+              "match": "Hubble Space Telescope"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "356437e87dd1",
+      "line": 5,
+      "text": "NASA says Hubble has made more than 1.6 million observations over its lifetime.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/mission/hubble/overview/about-hubble/",
+          "title": "About Hubble - NASA Science",
+          "verdict": "NOT FOUND",
+          "via": "fetch",
+          "passage": "Hubble has made more than 1.7 million observations over the course of its lifetime.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "1.6 million",
+              "status": "missing"
+            },
+            {
+              "kind": "name",
+              "text": "NASA",
+              "status": "found",
+              "match": "NASA"
+            },
+            {
+              "kind": "name",
+              "text": "Hubble",
+              "status": "found",
+              "match": "Hubble"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "NOT FOUND"
+    },
+    {
+      "id": "97c9712fb42e",
+      "line": 5,
+      "text": "It circles Earth about every 95 minutes at an altitude of roughly 320 miles.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/mission/hubble/overview/faqs/",
+          "title": "Hubble FAQs - NASA Science",
+          "verdict": "PARTIAL",
+          "via": "fetch",
+          "passage": "Hubble orbits at a speed of 17,000 miles per hour (27,000 kph) and completes one orbit approximately every 95 minutes.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "95",
+              "status": "found",
+              "match": "95"
+            },
+            {
+              "kind": "number",
+              "text": "320",
+              "status": "missing"
+            },
+            {
+              "kind": "name",
+              "text": "Earth",
+              "status": "found",
+              "match": "Earth"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "PARTIAL"
+    },
+    {
+      "id": "e84c2fe70df2",
+      "line": 5,
+      "text": "Astronauts visited it five times between 1993 and 2009 to repair and upgrade it.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/",
+          "title": "Astronaut Missions to Hubble - NASA Science",
+          "verdict": "PARTIAL",
+          "via": "fetch",
+          "passage": "The ability to make repairs and upgrade Hubble's instruments while in orbit became even more important when in 1990, shortly after deployment, NASA discovered that the observatory's primary mirror had an aberration that affected the clarity of the telescope's early images.",
+          "facts": [
+            {
+              "kind": "date",
+              "text": "1993",
+              "status": "elsewhere",
+              "match": "1993"
+            },
+            {
+              "kind": "date",
+              "text": "2009",
+              "status": "elsewhere",
+              "match": "2009"
+            }
+          ],
+          "notes": [
+            "1993 is on the page, but attached to something else.",
+            "2009 is on the page, but attached to something else."
+          ]
+        }
+      ],
+      "verdict": "PARTIAL"
+    },
+    {
+      "id": "003b4dfc6b07",
+      "line": 9,
+      "text": "Webb lifted off on December 25, 2021 on an Ariane 5 rocket from French Guiana.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+          "title": "James Webb Space Telescope - Wikipedia",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "Launch date 25 December 2021 (2021-12-25), 12:20 UTC [4]",
+          "facts": [
+            {
+              "kind": "date",
+              "text": "December 25, 2021",
+              "status": "found",
+              "match": "25 December 2021"
+            },
+            {
+              "kind": "name",
+              "text": "French Guiana",
+              "status": "found",
+              "match": "French Guiana"
+            },
+            {
+              "kind": "name",
+              "text": "Ariane 5",
+              "status": "found",
+              "match": "Ariane 5"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "e63ee649877b",
+      "line": 9,
+      "text": "Its primary mirror is 6.5 meters wide and is made of 18 hexagonal segments.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/mission/webb/webbs-mirrors/",
+          "title": "Webb's Mirrors - NASA Science",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "Each of the primary mirror's 18 hexagonal-shaped mirror segments is 1.32 meters (4.3 feet) in diameter, flat to flat.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "6.5",
+              "status": "found",
+              "match": "6.5"
+            },
+            {
+              "kind": "number",
+              "text": "18",
+              "status": "found",
+              "match": "18"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "37830dedc13b",
+      "line": 9,
+      "text": "The five-layer sunshield is about the size of a tennis court.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/mission/webb/webbs-sunshield/",
+          "title": "Webb's Sunshield - NASA Science",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "The sunshield is roughly the size of a tennis court.",
+          "facts": [],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "a4cdfbfcb593",
+      "line": 9,
+      "text": "The telescope orbits the Sun 1.5 million kilometers from Earth, at the second Lagrange point.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/mission/webb/orbit/",
+          "title": "Orbit - NASA Science",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "The James Webb Space Telescope is not in orbit around the Earth, like the Hubble Space Telescope is - it actually orbits the Sun, 1.5 million kilometers (1 million miles) away from the Earth at what is called the second Lagrange point or L2.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "1.5 million",
+              "status": "found",
+              "match": "1.5 million"
+            },
+            {
+              "kind": "name",
+              "text": "Sun",
+              "status": "found",
+              "match": "Sun"
+            },
+            {
+              "kind": "name",
+              "text": "Earth",
+              "status": "found",
+              "match": "Earth"
+            },
+            {
+              "kind": "name",
+              "text": "Lagrange",
+              "status": "found",
+              "match": "Lagrange"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "7a24188cb5f2",
+      "line": 9,
+      "text": "NASA's share of the project cost about $9.7 billion over 24 years.",
+      "sources": [
+        {
+          "url": "https://www.planetary.org/articles/cost-of-the-jwst",
+          "title": "How much does the James Webb Space Telescope... | The Planetary Society",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "The James Webb Space Telescope (JWST) is expected to cost NASA $9.7 billion over 24 years.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "$9.7 billion",
+              "status": "found",
+              "match": "$9.7 billion"
+            },
+            {
+              "kind": "number",
+              "text": "24",
+              "status": "found",
+              "match": "24"
+            },
+            {
+              "kind": "name",
+              "text": "NASA",
+              "status": "found",
+              "match": "NASA"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "09f21189b7d9",
+      "line": 13,
+      "text": "Chandra was launched by the Space Shuttle Columbia on July 23, 1999.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Chandra_X-ray_Observatory",
+          "title": "Chandra X-ray Observatory - Wikipedia",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "Launch date July 23, 1999, 04:30:59.984 (1999-07-23UTC04:30:59) UTC [3]",
+          "facts": [
+            {
+              "kind": "date",
+              "text": "July 23, 1999",
+              "status": "found",
+              "match": "July 23, 1999"
+            },
+            {
+              "kind": "name",
+              "text": "Space Shuttle Columbia",
+              "status": "found",
+              "match": "Space Shuttle Columbia"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "0873608faa4a",
+      "line": 13,
+      "text": "At 22,753 kilograms with its booster, it was the heaviest payload a shuttle had ever launched.",
+      "sources": [
+        {
+          "url": "https://www.nasa.gov/mission/chandra-x-ray-observatory/",
+          "title": "Chandra X-ray Observatory - NASA Science",
+          "verdict": "NOT FOUND",
+          "via": "fetch",
+          "passage": "",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "22,753",
+              "status": "missing"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "NOT FOUND"
+    },
+    {
+      "id": "e1e493af397e",
+      "line": 13,
+      "text": "Spitzer was switched off on January 30, 2020 after more than 16 years in space.",
+      "sources": [
+        {
+          "url": "https://www.jpl.nasa.gov/missions/spitzer-space-telescope/",
+          "title": "",
+          "verdict": "UNREADABLE",
+          "reason": "the site refused automated reading (HTTP 403)",
+          "passage": "",
+          "facts": [],
+          "notes": []
+        }
+      ],
+      "verdict": "UNREADABLE"
+    },
+    {
+      "id": "f7e4c0cff932",
+      "line": 13,
+      "text": "Spitzer data helped reveal the seven Earth-size planets around the star TRAPPIST-1, about 40 light-years away.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/TRAPPIST-1",
+          "title": "TRAPPIST-1 - Wikipedia",
+          "verdict": "PARTIAL",
+          "via": "fetch",
+          "passage": "TRAPPIST-1 is in the constellation Aquarius, [27] five degrees south of the celestial equator. [e] [1] [39] It is a relatively close star [40] located 40.66±0.04 light-years from Earth, [f] [1] with a large proper motion [g] [40] and no companion stars.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "40",
+              "status": "elsewhere",
+              "match": "40.66±0.04"
+            },
+            {
+              "kind": "name",
+              "text": "TRAPPIST-1",
+              "status": "found",
+              "match": "TRAPPIST-1"
+            }
+          ],
+          "notes": [
+            "The page has a more precise figure than 40: 40.66±0.04."
+          ]
+        }
+      ],
+      "verdict": "PARTIAL"
+    },
+    {
+      "id": "fb4502845355",
+      "line": 17,
+      "text": "Kepler watched more than 530,000 stars and found 2,662 confirmed planets.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Kepler_space_telescope",
+          "title": "Kepler space telescope - Wikipedia",
+          "verdict": "PARTIAL",
+          "via": "fetch",
+          "passage": "Kepler observed 530,506 stars, and had detected 2,778 confirmed planets as of June 16, 2023.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "530,000",
+              "status": "elsewhere",
+              "match": "530,506"
+            },
+            {
+              "kind": "number",
+              "text": "2,662",
+              "status": "elsewhere",
+              "match": "2,662"
+            }
+          ],
+          "notes": [
+            "The page has a more precise figure than 530,000: 530,506.",
+            "2,662 is on the page, but attached to something else."
+          ]
+        }
+      ],
+      "verdict": "PARTIAL"
+    },
+    {
+      "id": "448b3a8b5c06",
+      "line": 17,
+      "text": "NASA ended the mission on October 30, 2018, when the spacecraft ran out of fuel.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/mission/kepler/",
+          "title": "Kepler / K2 - NASA Science",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "Before retiring the spacecraft on Oct. 30, 2018, scientists pushed Kepler to its full potential, successfully completing multiple observation campaigns and downloading valuable science data even after initial warnings of low fuel.",
+          "facts": [
+            {
+              "kind": "date",
+              "text": "October 30, 2018",
+              "status": "found",
+              "match": "Oct. 30, 2018"
+            },
+            {
+              "kind": "name",
+              "text": "NASA",
+              "status": "found",
+              "match": "NASA"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "6413da4df79b",
+      "line": 17,
+      "text": "Its successor TESS launched on April 18, 2018 on a Falcon 9 rocket.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Transiting_Exoplanet_Survey_Satellite",
+          "title": "Transiting Exoplanet Survey Satellite - Wikipedia",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "Launch date 18 April 2018, 22:51:30 UTC [5]",
+          "facts": [
+            {
+              "kind": "date",
+              "text": "April 18, 2018",
+              "status": "found",
+              "match": "18 April 2018"
+            },
+            {
+              "kind": "name",
+              "text": "TESS",
+              "status": "found",
+              "match": "TESS"
+            },
+            {
+              "kind": "name",
+              "text": "Falcon 9",
+              "status": "found",
+              "match": "Falcon 9"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "f0355783ece5",
+      "line": 17,
+      "text": "Astronomers have now confirmed more than 6,000 planets outside the solar system.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/exoplanets/",
+          "title": "Exoplanets - NASA Science",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "'We Are Seekers' - And We Have Confirmed More Than 6,000 Worlds Beyond Our Own",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "6,000",
+              "status": "found",
+              "match": "6,000"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "54b6f4932365",
+      "line": 21,
+      "text": "Gaia measured the positions of nearly two billion stars before it was retired in March 2025.",
+      "sources": [
+        {
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia",
+          "title": "",
+          "verdict": "UNREADABLE",
+          "reason": "dead link (HTTP 404)",
+          "passage": "",
+          "facts": [],
+          "notes": []
+        }
+      ],
+      "verdict": "UNREADABLE"
+    },
+    {
+      "id": "50727c6b3412",
+      "line": 21,
+      "text": "Euclid launched on July 1, 2023 and will map one third of the sky over six years.",
+      "sources": [
+        {
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Euclid",
+          "title": "Euclid",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "Launch: 1 July 2023",
+          "facts": [
+            {
+              "kind": "date",
+              "text": "July 1, 2023",
+              "status": "found",
+              "match": "1 July 2023"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "3cd11e3b7105",
+      "line": 21,
+      "text": "The Planck mission put the age of the universe at 13.8 billion years.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Planck_(spacecraft)",
+          "title": "Planck (spacecraft) - Wikipedia",
+          "verdict": "PARTIAL",
+          "via": "fetch",
+          "passage": "According to the team, the Universe is 13.798±0.037 billion-years-old, and contains 4.82%±0.05% ordinary matter, 26.8%±0.4% dark matter and 69%±1% dark energy.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "13.8 billion",
+              "status": "elsewhere",
+              "match": "13.798±0.037 billion"
+            }
+          ],
+          "notes": [
+            "The page has a more precise figure than 13.8 billion: 13.798±0.037 billion."
+          ]
+        }
+      ],
+      "verdict": "PARTIAL"
+    },
+    {
+      "id": "7967d5811099",
+      "line": 21,
+      "text": "WMAP found that ordinary atoms make up only 4.6% of the universe.",
+      "sources": [
+        {
+          "url": "https://map.gsfc.nasa.gov/universe/uni_matter.html",
+          "title": "WMAP Overview - NASA Science",
+          "verdict": "NOT FOUND",
+          "via": "fetch",
+          "passage": "Determined that ordinary atoms (also called baryons) make up only about 5% of the universe.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "4.6%",
+              "status": "missing"
+            },
+            {
+              "kind": "name",
+              "text": "WMAP",
+              "status": "found",
+              "match": "WMAP"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "NOT FOUND"
+    },
+    {
+      "id": "5c7514bff5ef",
+      "line": 25,
+      "text": "The Nancy Grace Roman Space Telescope has a 2.4-meter mirror and a field of view at least 100 times larger than Hubble's.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/mission/roman-space-telescope/",
+          "title": "Nancy Grace Roman Space Telescope - NASA Science",
+          "verdict": "PARTIAL",
+          "via": "fetch",
+          "passage": "Named after NASA's first chief astronomer, the 'mother of the Hubble Space Telescope,' the Nancy Grace Roman Space Telescope will have a field of view at least 100 times larger than Hubble's, potentially measuring light from a billion galaxies in its lifetime.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "2.4",
+              "status": "missing"
+            },
+            {
+              "kind": "number",
+              "text": "100",
+              "status": "found",
+              "match": "100"
+            },
+            {
+              "kind": "name",
+              "text": "Nancy Grace Roman Space Telescope",
+              "status": "found",
+              "match": "Nancy Grace Roman Space Telescope"
+            },
+            {
+              "kind": "name",
+              "text": "Hubble's",
+              "status": "found",
+              "match": "Hubble's"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "PARTIAL"
+    },
+    {
+      "id": "476a8e1c0182",
+      "line": 25,
+      "text": "Its Wide Field Instrument is a 300-megapixel camera.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope",
+          "title": "Nancy Grace Roman Space Telescope - Wikipedia",
+          "verdict": "PARTIAL",
+          "via": "fetch",
+          "passage": "The Wide-Field Instrument (WFI) is a 300.8-megapixel multi-band visible and near-infrared camera, providing image sharpness comparable to the Hubble Space Telescope over a 0.28-square-degree field of view, 100 times larger than imaging cameras on the Hubble.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "300",
+              "status": "elsewhere",
+              "match": "300.8"
+            },
+            {
+              "kind": "name",
+              "text": "Wide Field Instrument",
+              "status": "found",
+              "match": "Wide-Field Instrument"
+            }
+          ],
+          "notes": [
+            "The page has a more precise figure than 300: 300.8."
+          ]
+        }
+      ],
+      "verdict": "PARTIAL"
+    },
+    {
+      "id": "6e153244a46e",
+      "line": 25,
+      "text": "The Habitable Worlds Observatory is meant to look for signs of life on at least 25 potentially habitable planets.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/",
+          "title": "Habitable Worlds Observatory - NASA Science",
+          "verdict": "FOUND",
+          "via": "fetch",
+          "passage": "The mission's main objective: identify and directly image 25 potentially habitable worlds.",
+          "facts": [
+            {
+              "kind": "number",
+              "text": "25",
+              "status": "found",
+              "match": "25"
+            },
+            {
+              "kind": "name",
+              "text": "Habitable Worlds Observatory",
+              "status": "found",
+              "match": "Habitable Worlds Observatory"
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "verdict": "FOUND"
+    },
+    {
+      "id": "01eeec299bff",
+      "line": 25,
+      "text": "SPHEREx launched on March 11, 2025 and will map the whole sky in 102 colors.",
+      "sources": [
+        {
+          "url": "https://www.jpl.nasa.gov/missions/spherex/",
+          "title": "",
+          "verdict": "UNREADABLE",
+          "reason": "the site refused automated reading (HTTP 403)",
+          "passage": "",
+          "facts": [],
+          "notes": []
+        }
+      ],
+      "verdict": "UNREADABLE"
+    }
+  ],
+  "uncited": []
+}

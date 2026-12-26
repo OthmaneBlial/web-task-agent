@@ -1,97 +1,185 @@
 # Launch kit — Web Task Agent v0.5.1
 
-This is a factual launch kit for maintainers. Lead with an inspectable artifact, keep the limitations attached, and never claim adoption, truth, accuracy, or freshness that has not been independently demonstrated.
+Nothing here has been posted. The owner posts everything, by hand, from their own accounts. Lead with the result, never with a request for stars, and do not ask anyone to upvote.
 
-## The short version
+`check` is on `main` and not in the v0.5.1 release, so every command below installs from GitHub.
 
-Web Task Agent is the verification layer for AI research. It turns a run from a research agent into a local Decision Receipt with claims, source excerpts, contradictions, integrity, and the next validation still attached.
+## The finding
 
-Inspect the deterministic receipt before installing anything:
+An AI model wrote 25 cited sentences about space telescopes from memory, in one pass. Each cited page was then opened by code, with no AI involved.
 
-- Receipt: https://othmaneblial.github.io/web-task-agent/receipt.html
-- 60-second tamper challenge: https://othmaneblial.github.io/web-task-agent/challenge.html
-- Project: https://othmaneblial.github.io/web-task-agent/
+- 12 sentences matched their page, 7 matched in part, 3 did not match, and 3 pages could not be read.
+- The report said Hubble made "more than 1.6 million observations". The NASA page it cites says 1.7 million.
+- The report said ordinary atoms make up "only 4.6%" of the universe. The NASA page it cites says "about 5%".
 
-Run the same package locally without an API key or browser:
+Anyone can repeat it:
 
 ```bash
-curl -fsSLO https://github.com/OthmaneBlial/web-task-agent/releases/download/v0.5.1/web-task-agent-0.5.1.tgz
-curl -fsSLO https://github.com/OthmaneBlial/web-task-agent/releases/download/v0.5.1/SHA256SUMS
-shasum -a 256 -c SHA256SUMS
-npm install --global ./web-task-agent-0.5.1.tgz
-
-web-task-agent demo export browser-agent-landscape
-web-task-agent receipt verify reports/demos/browser-agent-landscape
-open reports/demos/browser-agent-landscape/receipt.html
+git clone https://github.com/OthmaneBlial/web-task-agent.git
+cd web-task-agent
+npm ci
+npm run start -- check examples/check/space-telescopes.md --html space.html
 ```
 
-The checksum proves artifact integrity. It does not prove that a source, claim, or decision is true.
+**Say this too.** It is one report on one topic, written by Claude Opus 5.6, so it says nothing about error rates in general. The checker was improved after its first run on this report, and the counts come from the final version. Pages change, so a later run can differ. A match does not prove that a source, claim, or decision is true.
 
-## Links to share
+## Links and media
 
-- Featured Decision Receipt: https://othmaneblial.github.io/web-task-agent/receipt.html
-- 60-second tamper challenge: https://othmaneblial.github.io/web-task-agent/challenge.html
-- Project site: https://othmaneblial.github.io/web-task-agent/
-- Source and installation: https://github.com/OthmaneBlial/web-task-agent#readme
-- Release `v0.5.1`: https://github.com/OthmaneBlial/web-task-agent/releases/tag/v0.5.1
-- Receipt evaluation: https://github.com/OthmaneBlial/web-task-agent/blob/main/evaluation/scorecard.md
-- Trust model: https://github.com/OthmaneBlial/web-task-agent/blob/main/docs/content/trust-model.md
-- Contributing: https://github.com/OthmaneBlial/web-task-agent/blob/main/CONTRIBUTING.md
+- Result: https://othmaneblial.github.io/web-task-agent/sample-check.html
+- Playground: https://othmaneblial.github.io/web-task-agent/check.html
+- Source: https://github.com/OthmaneBlial/web-task-agent
+- Accuracy and misses: [evaluation/check/RESULTS.md](evaluation/check/RESULTS.md)
+- 21-second video: [GIF](docs/assets/result.gif), [MP4](docs/assets/result.mp4). It replays saved output from the real run. The build time of the first run is not shown.
+- Social image, 1280x640: [social-preview.png](docs/assets/social-preview.png)
 
-## Artifact-first challenge draft
+## Before day 1
 
-**Title:** Can you catch one changed file in this AI research receipt?
+- [ ] Run the README command in an empty folder on a second computer.
+- [ ] Open the three site links signed out, on a phone.
+- [ ] Upload the social image in the repository settings.
+- [ ] Set the description: "Check whether the pages an AI report cites really contain its quotes, numbers, dates and names."
+- [ ] Set the topics: `fact-checking`, `citations`, `ai-agents`, `deep-research`, `llm`, `cli`, `claude-code`, `codex`.
+- [ ] Decide on an npm release. `npx web-task-agent check` is easier to share than the GitHub form.
 
-**Body:**
+## Seven days
 
-One receipt, one changed evidence file, 60 seconds. The page uses the real Decision Receipt verifier and a synthetic bundle whose prose still looks plausible after tampering:
+Write down stars, unique visitors and clones from GitHub's traffic page each evening. 1,000 stars is an ambition, not a forecast.
 
-https://othmaneblial.github.io/web-task-agent/challenge.html
+| Day | Channel | Metric | Follow-up |
+| --- | --- | --- | --- |
+| 1, Tuesday | Show HN | Comments with a real report or a wrong verdict | Answer every comment for 4 hours. Turn each wrong verdict into a test case the same day |
+| 2 | X | Clicks to the sample result | Reply with the fix for the best bug from day 1 |
+| 3 | r/ClaudeAI | People who ran the skill | Fix the first install problem reported, then say so in the thread |
+| 4 | LinkedIn | Comments from people who review reports at work | Ask one of them which report format failed |
+| 5 | Newsletters | Replies or a listing | None. Do not send a reminder this week |
+| 6 | r/commandline, awesome-claude-code | Issues opened, form accepted by the bot | Label good first issues from what people asked for |
+| 7 | Follow-up on X and LinkedIn: what people broke | New evaluation cases added | Publish the new test results, with the misses |
 
-Nothing is uploaded, stored, scored, or submitted. After choosing a boundary, the verifier reveals the exact error code and file. Integrity proves which bytes changed; it does not prove that the source or decision is true.
+Stop and fix first if the README command fails for two people, or if someone shows an altered number marked FOUND in ordinary use.
 
-If you catch it, the useful follow-up is not a star request: try the full local verifier, reproduce a public receipt, or contribute a falsification case the current corpus misses.
+## Day 1: Show HN
 
-## Show HN draft — hold until the launch gate passes
+**Write the final text yourself.** The [HN guidelines](https://news.ycombinator.com/newsguidelines.html) say not to put generated or AI-edited text in posts or comments. The draft below was written with AI, so use it as a list of facts and post your own words. The [Show HN rules](https://news.ycombinator.com/showhn.html) also ask you not to have friends upvote or comment.
 
-**Title:** Show HN: Web Task Agent – offline verification and diffs for AI research decisions
+Title: `Show HN: Check if the pages an AI report cites really say what it claims`
 
-**Body:**
+URL: https://github.com/OthmaneBlial/web-task-agent
 
-I built Web Task Agent for research that has to survive scrutiny after the agent stops. It turns a run into a portable Decision Receipt: each material claim stays linked to source excerpts, contradictions and limitations remain visible, and an offline verifier checks structure, snapshots, hashes, and optional signatures.
+> Research agents give you reports full of links, and I kept trusting the links without opening them. This opens them for you. For each cited sentence it looks for the quotes, numbers, dates and names on the page and shows the closest passage next to the claim.
+>
+> I had a model write 25 cited sentences about space telescopes from memory. 12 matched, 7 matched in part, 3 didn't, and 3 pages couldn't be read. One said Hubble made 1.6 million observations; the NASA page it links to says 1.7 million.
+>
+> There is no model in the checker. It parses numbers and dates, requires quotes word for word, and tries to notice when a figure on the page belongs to something else. So it misses paraphrases: 0 of 8 in my tests came back as found. Many sites also refuse automated requests, and it reports those as unreadable instead of guessing.
+>
+> I'd like to see reports where it gets the verdict wrong.
 
-The featured receipt is deterministic and opens without a key, browser session, account, analytics, or live request:
+## Day 2: X
 
-https://othmaneblial.github.io/web-task-agent/receipt.html
+Attach the MP4.
 
-The project also includes a local research runner, but the part I most want challenged is the receipt contract: can a skeptical reviewer find the evidence, identify what could invalidate the decision, and understand what changed between two runs?
+> An AI wrote a report with 25 citations. I opened every link with a script.
+>
+> Report: Hubble made "more than 1.6 million observations"
+> The NASA page it cites: 1.7 million
+>
+> 12 matched, 7 partly, 3 didn't, 3 couldn't be read. See all 25:
+> https://othmaneblial.github.io/web-task-agent/sample-check.html
 
-I would especially value a falsification attempt or a real agent output that the provider-neutral importer fails to preserve. A valid hash or signature does not make the decision true; it only narrows what changed and who attested to the bytes.
+Reply to your own post:
 
-## Audience-specific angles
+> It runs locally with no API key and no AI model. It compares words, so it misses paraphrases, and it never calls a claim false.
+>
+> npx --yes github:OthmaneBlial/web-task-agent check report.md
 
-| Audience | Lead with | Ask for |
+## Day 3: r/ClaudeAI
+
+Reddit's rules could not be read automatically. Open the subreddit's rules on the day, and skip it if self-made tools are not allowed.
+
+Title: `I made a skill that has Claude check its own citations before handing over a report`
+
+> When Claude writes a report with links, the links are usually real pages, but the number in the sentence isn't always the number on the page.
+>
+> This skill makes it run a checker first. The checker is ordinary code, not another model. It opens each link and marks the sentence found, partial, not found or unreadable, with the passage from the page. Claude then fixes the mismatches and tells you what stayed unchecked.
+>
+> On a 25-citation test report, 12 matched, 7 partly, 3 didn't, and 3 pages refused to load. It misses paraphrases, so "not found" means "go and look", not "wrong".
+>
+> I made it, it's free and MIT licensed. Skill and code: https://github.com/OthmaneBlial/web-task-agent
+>
+> What do you do today to check citations?
+
+## Day 4: LinkedIn
+
+Attach the social image or the MP4.
+
+> A citation tells you where to look. It doesn't tell you someone looked.
+>
+> I had an AI write 25 cited sentences about space telescopes, then checked every link with code. 12 sentences matched their page. 7 matched in part. 3 didn't. 3 pages couldn't be read.
+>
+> One example: the report says Hubble has made more than 1.6 million observations. The NASA page it cites says 1.7 million. It's a small difference, and nobody would notice it without opening the page.
+>
+> The tool puts each claim beside the passage from its source, so a reviewer spends time on the mismatches. It doesn't decide what is true, and it misses paraphrases. It's free and runs on your computer.
+>
+> Full result: https://othmaneblial.github.io/web-task-agent/sample-check.html
+>
+> If you review AI-written reports at work, how do you check the sources?
+
+## Day 5: newsletters
+
+Send one message each to [Changelog News](https://changelog.com/news/submit) (needs an account), [Console](https://console.dev/) and [Node Weekly](https://nodeweekly.com/). Check each site for its current submission address first.
+
+Subject: `Open-source CLI that checks whether cited pages contain what a report claims`
+
+> Hello,
+>
+> Web Task Agent is a free command line tool that opens every link in an AI-written report and shows whether the page contains the quotes, numbers, dates and names credited to it. It uses no AI model and needs no API key.
+>
+> In a 25-citation test report, 3 sentences did not match their source, including one that gave 1.6 million where the cited NASA page says 1.7 million. The full result and the known misses are public.
+>
+> Result: https://othmaneblial.github.io/web-task-agent/sample-check.html
+> Source, MIT: https://github.com/OthmaneBlial/web-task-agent
+>
+> I'm the author and happy to answer questions.
+
+## Day 6: r/commandline and awesome lists
+
+Check the subreddit's rules on the day.
+
+Title: `check: a CLI that opens the links in a Markdown report and tells you which numbers aren't on the page`
+
+> It reads Markdown from a file or stdin and prints a verdict per cited sentence with the closest passage from the page. It has `--json`, `--html`, and `--fail-on not-found` for scripts. It respects robots.txt and treats pages it can't read as unknown, not as failures.
+>
+> `npx --yes github:OthmaneBlial/web-task-agent check report.md`
+>
+> It compares words, so paraphrases come back as not found. PDFs aren't supported yet. I wrote it, and I'm looking for Markdown it parses badly.
+
+Awesome lists, with the rules they published on 26 December 2026:
+
+| List | Can submit now? | Rule |
 | --- | --- | --- |
-| Agent builders | Provider-neutral receipt import and claim-to-evidence contract | One authentic output the adapter should preserve |
-| Maintainers | Offline verification and decision diffs for PR/RFC review | A falsification or compatibility case |
-| Product/research teams | Contradictions, freshness, limitations, and next validation | A repeated decision worth comparing |
-| Local-first teams | No hosted verifier, no required telemetry, explicit model boundary | Review of the local data flow |
-| Contributors | Conformance fixtures, policy cases, and bounded adapters | One reproducible fixture or test |
+| [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | Yes | A person fills in the web form. No pull requests, no `gh`. The project must be 14 days old and active |
+| [awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills) | At 10 stars | The pull request must not be written or sent with AI |
+| [awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | After real use | Brand new skills are refused |
+| [awesome-nodejs](https://github.com/sindresorhus/awesome-nodejs) | At 100 stars | One pull request per project |
 
-## Launch gate
+`awesome-cli-apps` is archived, so skip it. Facts for the awesome-claude-code form, to put in your own words:
 
-Do not post broadly until all applicable checks are true:
+> check-report: has Claude open every link in a report it wrote and compare the quotes, numbers, dates and names with the page before handing it over. Uses plain code, no extra model or key.
 
-- [ ] `npm run release:check` passes from a clean `main` checkout.
-- [ ] The exact release tarball installs in a new temporary directory.
-- [ ] `receipt verify` succeeds for the clean demo and fails for the tampered fixture.
-- [ ] Project site, receipt, release, checksum, and provenance links return successfully in a signed-out browser.
-- [ ] The launch text distinguishes deterministic fixtures from authentic live research.
-- [ ] Every benchmark or adoption number has a public source, denominator, and limitation.
-- [ ] The call to action asks for evidence review or an authentic compatibility case, not an empty star request.
+## Day 7: what people broke
 
-## After a launch artifact is shared
+Fill in only real numbers. Skip the post if there is nothing to report.
 
-- Record only public links and consented aggregate signals; never collect prompts, private reports, cookies, API keys, browser profiles, or source contents.
-- Convert actionable criticism into a fixture, test, adapter issue, threat-model update, or documented non-goal.
-- Stop promotion if attention does not produce clean installs, verified receipts, repeated diffs, or useful contributions.
+> A week ago I shared a tool that checks whether cited pages really say what a report claims.
+>
+> People sent [N] reports it judged wrongly. The most useful one was [case]. All of them are now tests, and the results page shows what it still gets wrong:
+> https://github.com/OthmaneBlial/web-task-agent/blob/main/evaluation/check/RESULTS.md
+
+## Also worth showing
+
+The [60-second tamper challenge](https://othmaneblial.github.io/web-task-agent/challenge.html) and `receipt verify` are good answers when someone asks how to keep a check from being edited later.
+
+## Rules
+
+- No paid, traded or fake stars. No automated posts. No copy-paste into unrelated threads.
+- Do not name the author of any report you check without their agreement.
+- Every number needs its source, its total and its limit beside it.
