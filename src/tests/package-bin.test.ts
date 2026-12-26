@@ -24,6 +24,7 @@ test("published CLI entrypoint and required modules are present in the npm tarba
   for (const requiredPath of [
     "dist/cli.js",
     "dist/entrypoint.js",
+    "dist/check/run.js",
     "dist/mcp/server.js",
     "dist/demos/index.js",
     "dist/packs/index.js",

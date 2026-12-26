@@ -4,6 +4,9 @@ This file is intentionally lightweight.
 
 ## Unreleased
 
+- Added `web-task-agent check <report>`: opens every link a Markdown report cites and shows whether the page contains the quotes, numbers, dates and names credited to it. Verdicts are FOUND, PARTIAL, NOT FOUND and UNREADABLE. It needs no API key and uses no AI model.
+- Added `--html`, `--json`, `--markdown`, `--receipt`, `--fail-on`, `--page` and `--browser` to `check`, a labelled evaluation (`npm run evaluate:check`) and its [published results](evaluation/check/RESULTS.md).
+- Updated `ws` and `zod` to versions without known advisories.
 - Repositioned the public entry point around offline Decision Receipt verification, aligned the no-clone `v0.5.1` first run, and replaced workflow-volume hero metrics with integrity, evidence, contradiction, and diff proof.
 - Extracted the dependency-free Decision Receipt core, v1 JSON Schema, migration, compatibility matrix, examples, and conformance runners from the CLI monolith.
 - Added a 100% local browser verifier for folders and bounded ZIPs, exact tamper diagnosis, source freshness, claim-to-snapshot inspection, five-signal decision diffs, offline fixtures, and privacy-minimized JSON reports.

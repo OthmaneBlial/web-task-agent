@@ -1,0 +1,67 @@
+{
+  "checkedOn": "2026-12-26",
+  "pages": [
+    "https://science.nasa.gov/uranus/facts/",
+    "https://science.nasa.gov/mercury/facts/",
+    "https://www.nps.gov/romo/learn/management/statistics.htm",
+    "https://www.epa.gov/transportation-air-pollution-and-climate-change/carbon-pollution-transportation",
+    "https://www.eia.gov/energyexplained/wind/electricity-generation-from-wind.php",
+    "https://www.cdc.gov/stroke/data-research/facts-stats/index.html",
+    "https://en.wikipedia.org/wiki/Hoover_Dam",
+    "https://en.wikipedia.org/wiki/Panama_Canal",
+    "https://en.wikipedia.org/wiki/Honey_bee",
+    "https://en.wikipedia.org/wiki/Solar_power",
+    "https://en.wikipedia.org/wiki/Mount_Everest",
+    "https://nodejs.org/en/about/previous-releases",
+    "https://docs.python.org/3/library/time.html"
+  ],
+  "kinds": {
+    "quote copied": {
+      "FOUND": 2530,
+      "PARTIAL": 7,
+      "NOT FOUND": 20,
+      "UNREADABLE": 0
+    },
+    "quote with one word changed": {
+      "FOUND": 1,
+      "PARTIAL": 0,
+      "NOT FOUND": 2555,
+      "UNREADABLE": 0
+    },
+    "number copied": {
+      "FOUND": 629,
+      "PARTIAL": 4,
+      "NOT FOUND": 0,
+      "UNREADABLE": 0
+    },
+    "number with one digit changed": {
+      "FOUND": 1,
+      "PARTIAL": 514,
+      "NOT FOUND": 93,
+      "UNREADABLE": 0
+    },
+    "number swapped for another on the page": {
+      "FOUND": 1,
+      "PARTIAL": 588,
+      "NOT FOUND": 44,
+      "UNREADABLE": 0
+    }
+  },
+  "slipped": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+      "kind": "number with one digit changed",
+      "claim": "People don't realise the difference between a 20,000-foot [6,103 m] mountain and 29,000-foot [8,800 m]."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+      "kind": "number swapped for another on the page",
+      "claim": "People don't realise the difference between a 20,000-foot [25,771 m] mountain and 29,000-foot [8,800 m]."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+      "kind": "quote with one word changed",
+      "claim": "climb Denali [6,190 m other 20,320 ft] or"
+    }
+  ]
+}

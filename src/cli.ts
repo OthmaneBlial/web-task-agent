@@ -35,6 +35,7 @@ import {
   formatQueuedJobDebugLines,
   formatStoredJobDebugLines
 } from "./lib/debug-format";
+import type { CheckResult } from "./check/run";
 import { formatStoredJobRecoveryReportLines } from "./lib/recovery-report";
 import { formatStoredJobPerformanceBudgetLines } from "./lib/performance-budget";
 import { evaluateProductionHardeningGate, formatProductionHardeningGateLines } from "./lib/hardening-gate";
@@ -202,6 +203,89 @@ function writeLocalExport(input: {
   console.log(`Local export written: ${input.outputPath}`);
 }
 
+interface CheckCommandOptions {
+  html?: string;
+  json?: string | true;
+  markdown?: string;
+  receipt?: string;
+  failOn?: string;
+  page: string[];
+  browser?: boolean;
+  force?: boolean;
+}
+
+async function runCheckCommand(input: string, options: CheckCommandOptions): Promise<void> {
+  const [{ checkReport, parseSavedPages }, text] = await Promise.all([import("./check/run.js"), import("./check/render-text.js")]);
+  if (options.failOn !== undefined && options.failOn !== "not-found" && options.failOn !== "partial") {
+    throw new Error("--fail-on accepts not-found or partial");
+  }
+  const force = Boolean(options.force);
+  const outputs = [options.html, typeof options.json === "string" ? options.json : undefined, options.markdown].flatMap((file) => file ? [path.resolve(file)] : []);
+  // Refuse before the network work, not after it.
+  for (const file of outputs) if (!force && fs.existsSync(file)) throw new Error(`refusing to overwrite ${file}; pass --force to replace it.`);
+
+  let markdown: string;
+  if (input === "-") {
+    if (process.stdin.isTTY) throw new Error("nothing on stdin. Pipe a report in, or pass a file name.");
+    const chunks: Buffer[] = [];
+    let size = 0;
+    for await (const chunk of process.stdin) {
+      size += (chunk as Buffer).length;
+      if (size > 2 * 1024 * 1024) throw new Error("report exceeds the 2 MB limit");
+      chunks.push(chunk as Buffer);
+    }
+    markdown = Buffer.concat(chunks).toString("utf8");
+  } else {
+    const file = path.resolve(input);
+    if (!fs.existsSync(file)) throw new Error(`report file does not exist: ${file}`);
+    markdown = readBoundedTextFileSync(file, "report");
+  }
+
+  const quiet = options.json === true;
+  const style = { color: Boolean(process.stdout.isTTY) && !process.env.NO_COLOR, width: Math.min(process.stdout.columns ?? 100, 110) };
+  const showProgress = !quiet && Boolean(process.stderr.isTTY);
+  const clearProgress = () => { if (showProgress) process.stderr.write("\r\u001B[K"); };
+  const result: CheckResult = await checkReport(markdown, {
+    name: input === "-" ? "stdin" : path.basename(input),
+    savedPages: parseSavedPages(options.page),
+    browser: Boolean(options.browser),
+    onClaim: (claim) => {
+      if (quiet) return;
+      clearProgress();
+      console.log(text.renderClaim(claim, style));
+    },
+    onProgress: (done, total) => { if (showProgress && done < total) process.stderr.write(`\r\u001B[KReading cited pages: ${done}/${total}`); }
+  });
+  clearProgress();
+
+  if (quiet) console.log(JSON.stringify(result, null, 2));
+  else console.log(text.renderSummary(result));
+  const note = quiet ? console.error : console.log;
+  if (options.html) {
+    const { renderHtml } = await import("./check/render-html.js");
+    writeLocalOutput(path.resolve(options.html), renderHtml(result), force);
+    note(`Side-by-side page: ${path.resolve(options.html)}`);
+  }
+  if (typeof options.json === "string") {
+    writeLocalOutput(path.resolve(options.json), `${JSON.stringify(result, null, 2)}\n`, force);
+    note(`JSON: ${path.resolve(options.json)}`);
+  }
+  if (options.markdown) {
+    writeLocalOutput(path.resolve(options.markdown), text.renderMarkdown(result), force);
+    note(`Markdown summary: ${path.resolve(options.markdown)}`);
+  }
+  if (options.receipt) {
+    const { checkToReceiptInput } = await import("./check/to-receipt.js");
+    const outputDir = path.resolve(options.receipt);
+    importExternalDecisionResult({ result: checkToReceiptInput(result), outputDir, force });
+    const verification = verifyReceiptDirectory(outputDir);
+    if (!verification.valid) throw new Error(`the receipt failed validation: ${verification.errors.join("; ")}`);
+    note(`Decision Receipt: ${outputDir}`);
+  }
+  const failed = options.failOn === undefined ? 0 : result.summary.notFound + (options.failOn === "partial" ? result.summary.partial : 0);
+  if (failed > 0) process.exitCode = 2;
+}
+
 async function main(): Promise<void> {
   const program = new Command();
 
@@ -216,6 +300,7 @@ async function main(): Promise<void> {
     "beforeAll",
     `
 Common commands:
+  web-task-agent check report.md --html report-check.html
   web-task-agent demo list
   web-task-agent demo export browser-agent-landscape
   web-task-agent workflow list
@@ -227,6 +312,19 @@ Common commands:
 Use "web-task-agent <command> --help" for the full option list.
 `
   );
+
+  program
+    .command("check <report>")
+    .description("Open every link a Markdown report cites and show whether the page contains its quotes, numbers, dates and names. Use - to read stdin")
+    .option("--html <file>", "Write one shareable page with the report beside the source passages")
+    .option("--json [file]", "Write the full result as JSON, to stdout when no file is given")
+    .option("--markdown <file>", "Write a short Markdown summary, for example for a pull request")
+    .option("--receipt <directory>", "Write a Decision Receipt, to compare with a later check")
+    .option("--fail-on <verdict>", "Exit with code 2 on: not-found, or partial (which includes not-found)")
+    .option("--page <url=file>", "Use a page you saved yourself; repeat for more", (value: string, all: string[]) => [...all, value], [] as string[])
+    .option("--browser", "Read pages that need JavaScript in the browser on the local debugging port")
+    .option("--force", "Replace existing output files")
+    .action(async (report, options) => runCheckCommand(String(report), options));
 
   const mcp = program
     .command("mcp")

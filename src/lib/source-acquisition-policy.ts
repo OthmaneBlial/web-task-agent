@@ -1,7 +1,8 @@
 import { lookup } from "node:dns/promises";
 import * as http from "node:http";
 import * as https from "node:https";
-import { Readable } from "node:stream";
+import { Readable, type Duplex } from "node:stream";
+import { createBrotliDecompress, createGunzip, createInflate } from "node:zlib";
 
 import { cancelResponseBody } from "./read-bounded-response-text";
 import { evaluateSourceUrlPolicy, isPublicInternetAddress } from "./source-policy";
@@ -42,10 +43,16 @@ export interface SourceAcquisitionPolicyOptions {
   maxRequestsPerDomain?: number | null;
   reviewDomains?: readonly string[];
   fetchRobots?: (url: string, init: RequestInit, addresses: readonly ResolvedHostnameAddress[]) => Promise<RobotsFetchResponse>;
+  /** Transport for cited pages; tests replace it. It must connect only to the addresses it is given. */
+  fetchPage?: (url: string, init: RequestInit, addresses: readonly ResolvedHostnameAddress[]) => Promise<RobotsFetchResponse>;
   resolveHostname?: (hostname: string) => Promise<Array<{ address: string; family: number }>>;
   now?: () => number;
   sleep?: (milliseconds: number) => Promise<void>;
 }
+
+export type OpenedPage =
+  | { opened: true; response: RobotsFetchResponse; finalUrl: string }
+  | { opened: false; reason: string; signals: string[] };
 
 interface RobotsRule {
   kind: "allow" | "disallow";
@@ -58,6 +65,7 @@ interface RobotsGroup {
 }
 
 const MAX_ROBOTS_BYTES = 512 * 1024;
+const MAX_PAGE_REDIRECTS = 5;
 const HOSTNAME_LOOKUP_TIMEOUT_MS = 5_000;
 const ROBOTS_CACHE_TTL_MS = 24 * 60 * 60 * 1_000;
 const ROBOTS_DENIAL_RETRY_MS = 60 * 1_000;
@@ -124,6 +132,31 @@ function defaultFetchRobots(
   init: RequestInit,
   addresses: readonly ResolvedHostnameAddress[]
 ): Promise<RobotsFetchResponse> {
+  return fetchPinned(url, init, addresses, false);
+}
+
+/** Pages may arrive compressed even when asked not to, so this transport decodes them. */
+function defaultFetchPage(
+  url: string,
+  init: RequestInit,
+  addresses: readonly ResolvedHostnameAddress[]
+): Promise<RobotsFetchResponse> {
+  return fetchPinned(url, init, addresses, true);
+}
+
+const DECODERS: Record<string, () => Duplex> = {
+  gzip: createGunzip,
+  "x-gzip": createGunzip,
+  deflate: createInflate,
+  br: createBrotliDecompress
+};
+
+function fetchPinned(
+  url: string,
+  init: RequestInit,
+  addresses: readonly ResolvedHostnameAddress[],
+  decode: boolean
+): Promise<RobotsFetchResponse> {
   return new Promise((resolve, reject) => {
     const parsed = new URL(url);
     if (addresses.length === 0) {
@@ -156,7 +189,7 @@ function defaultFetchRobots(
       method: "GET",
       headers: {
         ...Object.fromEntries(new Headers(init.headers).entries()),
-        "accept-encoding": "identity"
+        "accept-encoding": decode ? "gzip, deflate, br" : "identity"
       },
       signal: init.signal ?? undefined,
       agent: false,
@@ -164,8 +197,11 @@ function defaultFetchRobots(
     }, (response) => {
       const status = response.statusCode ?? 502;
       const encoding = response.headers["content-encoding"];
-      const unsupportedEncoding = encoding !== undefined &&
-        (Array.isArray(encoding) ? encoding.join(",") : encoding).trim().toLowerCase() !== "identity";
+      const encodingName = (Array.isArray(encoding) ? encoding.join(",") : encoding ?? "identity").trim().toLowerCase();
+      const decoder = decode ? DECODERS[encodingName]?.() : undefined;
+      const unsupportedEncoding = encodingName !== "identity" && !decoder;
+      const source: Readable = decoder ? response.pipe(decoder) : response;
+      if (decoder) response.on("error", (error) => decoder.destroy(error));
       const headers = {
         get(name: string): string | null {
           const value = response.headers[name.toLowerCase()];
@@ -178,11 +214,11 @@ function defaultFetchRobots(
         headers,
         body: unsupportedEncoding || status === 204 || status === 205 || status === 304
           ? null
-          : Readable.toWeb(response) as ReadableStream<Uint8Array>,
+          : Readable.toWeb(source) as ReadableStream<Uint8Array>,
         text: async () => {
           if (unsupportedEncoding) throw new Error("robots.txt used an unsupported content encoding");
           const chunks: Buffer[] = [];
-          for await (const chunk of response) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+          for await (const chunk of source) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
           return Buffer.concat(chunks).toString("utf8");
         }
       });
@@ -313,6 +349,7 @@ export class SourceAcquisitionPolicy {
   readonly maxRequestsPerDomain: number | null;
   readonly reviewDomains: readonly string[];
   private readonly fetchRobots: (url: string, init: RequestInit, addresses: readonly ResolvedHostnameAddress[]) => Promise<RobotsFetchResponse>;
+  private readonly fetchPage: NonNullable<SourceAcquisitionPolicyOptions["fetchPage"]>;
   private readonly resolveHostname: (hostname: string) => Promise<Array<{ address: string; family: number }>>;
   private readonly now: () => number;
   private readonly sleep: (milliseconds: number) => Promise<void>;
@@ -336,6 +373,7 @@ export class SourceAcquisitionPolicy {
       ...configuredDomains(process.env.WEB_TASK_AGENT_REVIEW_DOMAINS)
     ].map(normalizeDomain).filter(Boolean);
     this.fetchRobots = options.fetchRobots ?? defaultFetchRobots;
+    this.fetchPage = options.fetchPage ?? defaultFetchPage;
     this.resolveHostname = options.resolveHostname ?? defaultResolveHostname;
     this.now = options.now ?? Date.now;
     this.sleep = options.sleep ?? defaultSleep;
@@ -627,5 +665,34 @@ export class SourceAcquisitionPolicy {
       domainRequestCount: reservation.count,
       domainRequestLimit: reservation.limit
     };
+  }
+
+  /**
+   * Open a public page. Every redirect hop passes the URL, DNS, robots.txt and rate checks again,
+   * and the connection is pinned to the addresses that passed.
+   */
+  async openPage(rawUrl: string, init: { timeoutMs: number; accept: string }): Promise<OpenedPage> {
+    let url = rawUrl;
+    for (let redirects = 0; redirects <= MAX_PAGE_REDIRECTS; redirects += 1) {
+      const allowed = await this.prepare(url);
+      if (allowed.action === "deny") return { opened: false, reason: allowed.reason, signals: allowed.signals };
+      const target = await this.inspectNetworkTarget(url);
+      if (target.decision.action === "deny") return { opened: false, reason: target.decision.reason, signals: target.decision.signals };
+
+      const response = await this.fetchPage(url, {
+        headers: { "user-agent": this.userAgent, accept: init.accept, "accept-language": "en;q=0.9,*;q=0.5" },
+        redirect: "manual",
+        signal: AbortSignal.timeout(init.timeoutMs)
+      }, target.addresses ?? []);
+      if (![301, 302, 303, 307, 308].includes(response.status)) return { opened: true, response, finalUrl: url };
+
+      await cancelResponseBody(response.body);
+      const location = response.headers?.get("location")?.trim();
+      if (!location || !URL.canParse(location, url)) {
+        return { opened: false, reason: "the page redirects to an invalid address", signals: ["redirect_invalid"] };
+      }
+      url = new URL(location, url).toString();
+    }
+    return { opened: false, reason: `the page redirected more than ${MAX_PAGE_REDIRECTS} times`, signals: ["redirect_limit"] };
   }
 }

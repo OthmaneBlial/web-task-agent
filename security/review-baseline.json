@@ -60,7 +60,10 @@
         { "path": "src/tests/direct-source.test.ts", "marker": "direct app URLs reject credentials and nonstandard ports before metadata fetch" },
         { "path": "src/tests/evaluation.test.ts", "marker": "spoofed app-store URL falls back to DNS policy before robots or navigation" },
         { "path": "src/tests/interop.test.ts", "marker": "adapter contract rejects provider-private fields and unlabeled inference" },
-        { "path": "scripts/run-schema-conformance.mjs", "marker": "schema-credential-url" }
+        { "path": "scripts/run-schema-conformance.mjs", "marker": "schema-credential-url" },
+        { "path": "src/tests/check.test.ts", "marker": "a cited page that redirects to a private address is never requested" },
+        { "path": "src/tests/check.test.ts", "marker": "a cited private address is never requested and a public redirect is followed" },
+        { "path": "src/tests/check.test.ts", "marker": "robots.txt is respected on the cited page" }
       ]
     },
     {
@@ -69,7 +72,9 @@
       "evidence": [
         { "path": "src/tests/demo.test.ts", "marker": "receipt HTML escapes untrusted fixture fields and refuses unsafe source protocols" },
         { "path": "src/tests/web-verifier.test.ts", "marker": "local verifier page exposes folder, ZIP, fixtures, diff, and privacy-safe report controls" },
-        { "path": "src/tests/management-server-security.test.ts", "marker": "management server sends browser hardening headers and rejects cross-origin posts" }
+        { "path": "src/tests/management-server-security.test.ts", "marker": "management server sends browser hardening headers and rejects cross-origin posts" },
+        { "path": "src/tests/check.test.ts", "marker": "HTML report escapes everything that came from the report or a page" },
+        { "path": "src/tests/check.test.ts", "marker": "page text can't inject terminal escapes or Markdown" }
       ]
     },
     {
