@@ -46,7 +46,7 @@ pre { max-width: 100%; }
 .lead h1 { margin: 0; font-size: clamp(40px, 6vw, 76px); line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
 .lead-side > p:first-child, .page-lede { margin: 0 0 18px; font-size: 19px; line-height: 1.5; }
 pre.command { margin: 0 0 12px; padding: 14px 16px; overflow-x: auto; border: 0; border-radius: 4px; background: var(--ink); color: #fff; font: 15px/1.5 var(--mono-font); white-space: pre-wrap; overflow-wrap: anywhere; }
-pre.command code { color: inherit; background: none; font: inherit; }
+pre.command code { user-select: all; -webkit-user-select: all; color: inherit; background: none; font: inherit; }
 .quiet { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 75ch; }
 .site-home h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
 .section-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px 64px; margin-bottom: 26px; }
