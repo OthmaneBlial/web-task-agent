@@ -112,9 +112,9 @@
     "dotenv": "^18.0.9"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "^2.0.0",
+    "@modelcontextprotocol/client": "^2.4.0",
     "@types/chrome-remote-interface": "^0.34.1",
-    "@types/node": "^26.2.0",
+    "@types/node": "^26.6.6",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "esbuild": "^0.28.2",
