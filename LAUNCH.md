@@ -1,8 +1,8 @@
-# Launch kit — Web Task Agent v0.6.0
+# Launch kit — Web Task Agent v0.6.1
 
 Nothing here has been posted. The owner posts everything, by hand, from their own accounts. Lead with the result, never with a request for stars, and do not ask anyone to upvote.
 
-`check` is in the v0.6.0 release. It is on npm and in the GitHub release.
+`check` is in the v0.6.1 release. It is on npm and in the GitHub release.
 
 ## The finding
 

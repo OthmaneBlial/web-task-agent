@@ -48,11 +48,11 @@ test("published numbers match the saved result", () => {
   assert.ok(read("README.md").includes(`${summary.found} found, ${summary.partial} partial, ${summary.notFound} not found, ${summary.unreadable} unreadable`));
 });
 
-test("launch materials identify v0.6.0 and record the delivered roadmap", () => {
+test("launch materials identify v0.6.1 and record the delivered roadmap", () => {
   const launch = read("LAUNCH.md");
   const changelog = read("CHANGELOG.md");
 
-  assert.match(launch, /^# Launch kit — Web Task Agent v0\.6\.0/m);
+  assert.match(launch, /^# Launch kit — Web Task Agent v0\.6\.1/m);
   assert.match(launch, /receipt verify/);
   assert.match(launch, /60-second tamper challenge/);
   assert.match(launch, /does not prove that a source, claim, or decision is true/);
