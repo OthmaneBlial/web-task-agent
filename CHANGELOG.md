@@ -4,6 +4,9 @@ This file is intentionally lightweight.
 
 ## Unreleased
 
+- Published to npm: `npx web-task-agent check report.md` works without Git or a build.
+- Updated `dotenv` to 18, the MCP test client, type packages and two GitHub Actions.
+
 ## 0.6.0 — 2026-12-26
 
 - Added `web-task-agent check <report>`: opens every link a Markdown report cites and shows whether the page contains the quotes, numbers, dates and names credited to it. Verdicts are FOUND, PARTIAL, NOT FOUND and UNREADABLE. It needs no API key and uses no AI model.

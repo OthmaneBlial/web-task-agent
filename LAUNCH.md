@@ -2,7 +2,7 @@
 
 Nothing here has been posted. The owner posts everything, by hand, from their own accounts. Lead with the result, never with a request for stars, and do not ask anyone to upvote.
 
-`check` is in the v0.6.0 release. The commands below build from GitHub, because the package is not on npm.
+`check` is in the v0.6.0 release. It is on npm and in the GitHub release.
 
 ## The finding
 
@@ -29,7 +29,7 @@ npm run start -- check examples/check/space-telescopes.md --html space.html
 - Playground: https://othmaneblial.github.io/web-task-agent/check.html
 - Source: https://github.com/OthmaneBlial/web-task-agent
 - Accuracy and misses: [evaluation/check/RESULTS.md](evaluation/check/RESULTS.md)
-- 21-second video: [GIF](docs/assets/result.gif), [MP4](docs/assets/result.mp4). It replays saved output from the real run. The build time of the first run is not shown.
+- 21-second video: [GIF](docs/assets/result.gif), [MP4](docs/assets/result.mp4). It replays saved output from the real run. The install time of the first run is not shown.
 - Social image, 1280x640: [social-preview.png](docs/assets/social-preview.png)
 
 ## Before day 1
@@ -39,7 +39,6 @@ npm run start -- check examples/check/space-telescopes.md --html space.html
 - [ ] Upload the social image in the repository settings.
 - [ ] Set the description: "Check whether the pages an AI report cites really contain its quotes, numbers, dates and names."
 - [ ] Set the topics: `fact-checking`, `citations`, `ai-agents`, `deep-research`, `llm`, `cli`, `claude-code`, `codex`.
-- [ ] Decide on an npm release. `npx web-task-agent check` is easier to share than the GitHub form, and v0.6.0 is ready to publish.
 
 ## Seven days
 
@@ -89,7 +88,7 @@ Reply to your own post:
 
 > It runs locally with no API key and no AI model. It compares words, so it misses paraphrases, and it never calls a claim false.
 >
-> npx --yes github:OthmaneBlial/web-task-agent check report.md
+> npx web-task-agent check report.md
 
 ## Day 3: r/ClaudeAI
 
@@ -148,7 +147,7 @@ Title: `check: a CLI that opens the links in a Markdown report and tells you whi
 
 > It reads Markdown from a file or stdin and prints a verdict per cited sentence with the closest passage from the page. It has `--json`, `--html`, and `--fail-on not-found` for scripts. It respects robots.txt and treats pages it can't read as unknown, not as failures.
 >
-> `npx --yes github:OthmaneBlial/web-task-agent check report.md`
+> `npx web-task-agent check report.md`
 >
 > It compares words, so paraphrases come back as not found. PDFs aren't supported yet. I wrote it, and I'm looking for Markdown it parses badly.
 

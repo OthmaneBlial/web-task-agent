@@ -87,13 +87,13 @@ Do not optimize for star count, benchmark theater, or a large prompt catalog. A 
 
 ### Starter issues
 
-- [Map one redistributable agent output through a strict adapter](https://github.com/OthmaneBlial/web-task-agent/issues/11)
+- [Map one redistributable agent output through a strict adapter](ADAPTERS.md)
 - [Add one adversarial policy regression fixture](https://github.com/OthmaneBlial/web-task-agent/issues/3)
 - [Reproduce a golden-path receipt on a clean machine](https://github.com/OthmaneBlial/web-task-agent/issues/2)
-- [Propose one bounded decision with a receipt fixture](https://github.com/OthmaneBlial/web-task-agent/issues/4)
+- [Propose one bounded decision with a receipt fixture](https://github.com/OthmaneBlial/web-task-agent/issues/new?template=workflow_proposal.yml)
 - [Independently review one Decision Receipt security boundary](https://github.com/OthmaneBlial/web-task-agent/issues/10)
 - [Publish a bounded security review attestation](https://github.com/OthmaneBlial/web-task-agent/issues/new?template=security_review_attestation.yml) only after any sensitive finding has entered the private advisory flow
-- [Run one consented external reviewer study](https://github.com/OthmaneBlial/web-task-agent/issues/12) in the [local-only Evidence Lab](https://othmaneblial.github.io/web-task-agent/study.html) or with the fixed [`AB`/`BA` study kit](studies/reviewer-value/)
+- [Run one consented external reviewer study](EXTERNAL_VALIDATION.md) in the [local-only Evidence Lab](https://othmaneblial.github.io/web-task-agent/study.html) or with the fixed [`AB`/`BA` study kit](studies/reviewer-value/)
 - [Share a manually reviewed reviewer-study export](https://github.com/OthmaneBlial/web-task-agent/issues/new?template=reviewer_value_study.yml) only when anonymized-row consent and public GitHub account linkage are both explicit
 
 The dedicated issue forms also define complete acceptance contracts for a provider-neutral adapter, adversarial policy case, reproducible receipt review, schema RFC, and opt-in gallery entry. A form is an invitation, not evidence that an external contribution exists.

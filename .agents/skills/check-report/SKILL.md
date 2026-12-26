@@ -9,7 +9,7 @@ description: Check whether the pages a Markdown report cites contain the quotes,
 2. Run the checker. It needs Node.js 22.12 or later and no API key:
 
    ```bash
-   npx --yes github:OthmaneBlial/web-task-agent check report.md --json check.json --html check.html
+   npx --yes web-task-agent check report.md --json check.json --html check.html
    ```
 
    Inside a clone of web-task-agent, `npm run start -- check report.md` does the same.

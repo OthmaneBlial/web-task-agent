@@ -11,7 +11,7 @@ function read(relativePath: string): string {
 test("public positioning leads with checking the links in a report", () => {
   const readme = read("README.md");
   const homepage = read("docs/index.html");
-  const command = "npx --yes github:OthmaneBlial/web-task-agent check report.md";
+  const command = "npx web-task-agent check report.md";
 
   assert.match(readme, /GitHub Actions are disabled for this repository/);
   assert.doesNotMatch(readme, /actions\/workflows\//);
