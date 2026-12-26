@@ -207,6 +207,8 @@ test("check command: saved pages, exit codes, clean JSON and no silent overwrite
   const again = run("--html", "out.html");
   assert.equal(again.status, 1);
   assert.match(again.stderr, /refusing to overwrite/);
+  assert.equal(run("--html", "out.html", "--force").status, 0);
+  assert.deepEqual(fs.readdirSync(root).sort(), ["out.html", "page.html", "report.md"], "nothing else is left behind");
 
   fs.writeFileSync(report, "Visitors rose 12% ([s](http://127.0.0.1/a)).");
   assert.equal(run("--fail-on", "partial").status, 0, "an unreadable page is not a failure");

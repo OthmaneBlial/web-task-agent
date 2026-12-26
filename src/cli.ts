@@ -1724,9 +1724,12 @@ Use "web-task-agent <command> --help" for the full option list.
 }
 
 main().catch((error: unknown) => {
-  logStructured("cli", error instanceof Error ? error.message : String(error), "error", {
-    stack: error instanceof Error ? error.stack ?? null : null
-  });
+  // check runs inside other people's projects, so a failed run must not leave a .data folder there.
+  if (process.argv[2] !== "check") {
+    logStructured("cli", error instanceof Error ? error.message : String(error), "error", {
+      stack: error instanceof Error ? error.stack ?? null : null
+    });
+  }
   console.error(formatCliErrorMessage(error));
   process.exitCode = 1;
 });

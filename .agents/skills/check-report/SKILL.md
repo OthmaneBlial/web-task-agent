@@ -19,7 +19,7 @@ description: Check whether the pages a Markdown report cites contain the quotes,
    - `PARTIAL`: some of it matches. Read the notes, then fix the wording or the citation.
    - `UNREADABLE`: nobody checked it. Say so. Do not count it as right or wrong.
    - `FOUND`: the words are there. The claim can still be wrong or out of context.
-5. Run the check again after editing, then tell the user the final counts, what you changed, and which claims stay unchecked.
+5. Run the check again after editing, adding `--force` to replace the two output files. Then tell the user the final counts, what you changed, and which claims stay unchecked.
 
 ## Rules
 

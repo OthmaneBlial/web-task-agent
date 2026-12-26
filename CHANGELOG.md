@@ -7,6 +7,7 @@ This file is intentionally lightweight.
 - Added `web-task-agent check <report>`: opens every link a Markdown report cites and shows whether the page contains the quotes, numbers, dates and names credited to it. Verdicts are FOUND, PARTIAL, NOT FOUND and UNREADABLE. It needs no API key and uses no AI model.
 - Added `--html`, `--json`, `--markdown`, `--receipt`, `--fail-on`, `--page` and `--browser` to `check`, a labelled evaluation (`npm run evaluate:check`) and its [published results](evaluation/check/RESULTS.md).
 - Added a browser playground, a full sample result, a `check-report` skill for Claude Code and Codex, and an `action.yml` that writes problems to the job summary.
+- `check` no longer creates a `.data` folder in the current directory when a run fails.
 - Gave every public page one visual identity and rewrote the README and homepage around checking reports.
 - Added a `prepare` script so `npx github:OthmaneBlial/web-task-agent` works without an npm release.
 - Updated `ws` and `zod` to versions without known advisories.
