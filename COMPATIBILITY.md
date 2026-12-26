@@ -5,7 +5,7 @@
 | Surface | Version | Reads spec | Writes spec | Status |
 | --- | --- | --- | --- | --- |
 | JSON Schema | v1 | `1.x` shape | — | implemented |
-| Web Task Agent CLI | `0.5.1` + unreleased | `1.x` | `1.0.0` | implemented |
+| Web Task Agent CLI | `0.6.0` | `1.x` | `1.0.0` | implemented |
 | `@othmaneblial/decision-receipt` | `0.1.x` | `1.x` | helpers target `1.0.0` | implemented, publication pending P3 |
 | Local web verifier | live static build | `1.x` | verification report `1.0.0` | published, local-only |
 | Built-in GitHub Actions workflow | repository `main` | `1.x` | verification result | implemented, Node 24 |

@@ -1,8 +1,8 @@
-# Launch kit — Web Task Agent v0.5.1
+# Launch kit — Web Task Agent v0.6.0
 
 Nothing here has been posted. The owner posts everything, by hand, from their own accounts. Lead with the result, never with a request for stars, and do not ask anyone to upvote.
 
-`check` is on `main` and not in the v0.5.1 release, so every command below installs from GitHub.
+`check` is in the v0.6.0 release. The commands below build from GitHub, because the package is not on npm.
 
 ## The finding
 
@@ -39,7 +39,7 @@ npm run start -- check examples/check/space-telescopes.md --html space.html
 - [ ] Upload the social image in the repository settings.
 - [ ] Set the description: "Check whether the pages an AI report cites really contain its quotes, numbers, dates and names."
 - [ ] Set the topics: `fact-checking`, `citations`, `ai-agents`, `deep-research`, `llm`, `cli`, `claude-code`, `codex`.
-- [ ] Decide on an npm release. `npx web-task-agent check` is easier to share than the GitHub form.
+- [ ] Decide on an npm release. `npx web-task-agent check` is easier to share than the GitHub form, and v0.6.0 is ready to publish.
 
 ## Seven days
 
