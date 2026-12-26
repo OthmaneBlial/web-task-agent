@@ -5,6 +5,7 @@ This file is intentionally lightweight.
 ## Unreleased
 
 - Published to npm: `npx web-task-agent check report.md` works without Git or a build.
+- Live research now defaults to `claude-sonnet-5-6`, because the previous default model was retired. It uses Anthropic SDK 1.x, no longer sends `temperature`, leaves room for the model to think, and works with `ANTHROPIC_BASE_URL` left blank.
 - Updated `dotenv` to 18, the MCP test client, type packages and two GitHub Actions.
 
 ## 0.6.0 — 2026-12-26

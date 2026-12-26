@@ -99,11 +99,21 @@ export interface LlmTraceHooks {
   onError?: (record: LlmTraceErrorRecord) => void;
 }
 
-const DEFAULT_BASE_URL = process.env.ANTHROPIC_BASE_URL ?? process.env.ZAI_BASE_URL;
+// `||`, not `??`: .env.example leaves unused values blank.
 const DEFAULT_API_KEY =
-  process.env.ANTHROPIC_API_KEY ?? process.env.ZAI_API_KEY ?? process.env.ANTHROPIC_AUTH_TOKEN;
-const DEFAULT_MODEL =
-  process.env.ANTHROPIC_MODEL ?? process.env.ZAI_MODEL ?? "claude-sonnet-4-20250514";
+  process.env.ANTHROPIC_API_KEY || process.env.ZAI_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN;
+// Without a URL, a Z.ai key must not be sent to Anthropic.
+const DEFAULT_BASE_URL =
+  process.env.ANTHROPIC_BASE_URL ||
+  process.env.ZAI_BASE_URL ||
+  (process.env.ANTHROPIC_API_KEY || !process.env.ZAI_API_KEY
+    ? "https://api.anthropic.com"
+    : undefined);
+const FALLBACK_MODEL = "claude-sonnet-5-6";
+const DEFAULT_MODEL = process.env.ANTHROPIC_MODEL || process.env.ZAI_MODEL || FALLBACK_MODEL;
+// Current Claude models think before answering, and that counts toward max_tokens.
+const CLAUDE_THINKING_TOKENS = 8_000;
+
 function clampScore(score: number): number {
   if (!Number.isFinite(score)) {
     return 0;
@@ -672,7 +682,13 @@ export class LlmService {
     }
 
     this.anthropic = new Anthropic({
-      apiKey: DEFAULT_API_KEY,
+      // SDK 1.x sends the key as a bearer token; compatible endpoints may still read X-Api-Key.
+      ...(new URL(DEFAULT_BASE_URL).hostname === "api.anthropic.com"
+        ? { apiKey: DEFAULT_API_KEY }
+        : {
+            authToken: process.env.ANTHROPIC_AUTH_TOKEN || DEFAULT_API_KEY,
+            defaultHeaders: { "X-Api-Key": DEFAULT_API_KEY }
+          }),
       baseURL: DEFAULT_BASE_URL,
       timeout: parseLlmTimeoutMs(process.env.ANTHROPIC_TIMEOUT_MS),
       maxRetries: 1
@@ -693,12 +709,14 @@ export class LlmService {
   }): Promise<T> {
     const traceId = `llm_${randomUUID().slice(0, 12)}`;
     const createdAt = new Date().toISOString();
+    const maxTokens =
+      input.maxTokens + (this.model.startsWith("claude-") ? CLAUDE_THINKING_TOKENS : 0);
     const baseTrace: LlmTraceStartRecord = {
       traceId,
       operation: input.operation,
       promptVersion: input.promptVersion,
       model: this.model,
-      maxTokens: input.maxTokens,
+      maxTokens,
       createdAt,
       system: input.system,
       prompt: input.prompt
@@ -709,8 +727,9 @@ export class LlmService {
     try {
       const response = await this.anthropic.messages.create({
         model: this.model,
-        max_tokens: input.maxTokens,
-        temperature: 0.2,
+        max_tokens: maxTokens,
+        // Older Claude models and compatible endpoints may reject `effort`.
+        ...(this.model === FALLBACK_MODEL ? { output_config: { effort: "low" as const } } : {}),
         system: input.system,
         messages: [
           {
@@ -720,6 +739,11 @@ export class LlmService {
         ]
       });
       const responseText = extractTextContent(response.content);
+      if (response.stop_reason === "refusal" || !responseText) {
+        throw new Error(
+          `${this.model} returned no usable answer (stop reason: ${response.stop_reason}).`
+        );
+      }
       const completedAt = new Date().toISOString();
       const durationMs = Math.max(0, Date.parse(completedAt) - Date.parse(createdAt));
 
